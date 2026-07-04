@@ -1,0 +1,79 @@
+/* 通用文字色 */
+.text-safe { color: #4ECBAC; }
+.text-danger { color: #FF6B7B; }
+.text-expense { color: #FF6B7B; }
+
+/* ====== 环形进度图 ====== */
+.ring-card { text-align: center; padding: 32rpx 24rpx; }
+.ring-container {
+  position: relative; width: 360rpx; height: 360rpx;
+  margin: 0 auto;
+}
+.ring-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center;
+}
+.ring-percent {
+  font-size: 56rpx; font-weight: 800;
+}
+.ring-percent.text-safe { color: #4ECBAC; }
+.ring-percent.text-danger { color: #FF6B7B; }
+.ring-label { font-size: 24rpx; color: #9CA3AF; margin-top: 4rpx; }
+
+.ring-data {
+  display: flex; justify-content: center; gap: 40rpx;
+  margin-top: 20rpx;
+}
+.ring-data-row {
+  display: flex; flex-direction: column; align-items: center;
+}
+.rd-label { font-size: 22rpx; color: #9CA3AF; }
+.rd-value { font-size: 28rpx; font-weight: 700; margin-top: 4rpx; }
+.rd-value.text-expense { color: #FF6B7B; }
+.rd-value.text-safe { color: #4ECBAC; }
+.rd-value.text-danger { color: #FF6B7B; }
+
+/* ====== 智能提示 ====== */
+.tip-card { margin-top: 16rpx; padding: 20rpx 24rpx; }
+.tip-text { font-size: 26rpx; color: #5D5D6B; line-height: 1.6; }
+
+/* ====== 使用明细 ====== */
+.detail-card { margin-top: 16rpx; padding: 24rpx; }
+.section-title { font-size: 28rpx; font-weight: 700; display: block; margin-bottom: 20rpx; }
+.detail-grid {
+  display: flex; justify-content: space-around;
+}
+.detail-item {
+  display: flex; flex-direction: column; align-items: center;
+}
+.detail-num { font-size: 32rpx; font-weight: 700; color: #2D3142; }
+.detail-label { font-size: 22rpx; color: #9CA3AF; margin-top: 6rpx; }
+
+/* ====== 预算设置 ====== */
+.set-card { margin-top: 16rpx; padding: 24rpx; }
+.input-row {
+  display: flex; align-items: center; justify-content: center;
+  padding: 24rpx 0;
+}
+.currency-sign {
+  font-size: 64rpx; font-weight: 700; color: #2D3142;
+  margin-right: 12rpx;
+}
+.budget-input {
+  font-size: 72rpx; font-weight: 700; color: #E87D8E;
+  text-align: center; min-width: 200rpx;
+}
+
+.btn-row {
+  display: flex; gap: 16rpx;
+}
+.btn-save {
+  flex: 1; background: linear-gradient(135deg, #E87D8E, #F0A0AF);
+  color: #fff; border-radius: 12rpx; font-size: 28rpx;
+  font-weight: 600; padding: 24rpx 0;
+}
+.btn-clear {
+  padding: 24rpx 32rpx; background: none; border: 2rpx solid #E0E0E8;
+  color: #9CA3AF; border-radius: 12rpx; font-size: 26rpx;
+}

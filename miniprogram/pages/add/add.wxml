@@ -1,0 +1,49 @@
+<view class="page-container">
+  <view class="type-switch">
+    <view class="switch-track">
+      <view class="switch-slider {{type === 'income' ? 'slide-right' : ''}}"></view>
+      <view class="switch-option {{type === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+      <view class="switch-option {{type === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">收入</view>
+    </view>
+  </view>
+  <view class="amount-display">
+    <text class="currency">¥</text>
+    <text class="amount-value {{type === 'expense' ? 'text-expense' : 'text-income'}}">{{displayAmount || '0'}}</text>
+  </view>
+  <!-- 语音按钮 v4 · 插件优先 + 手动兜底 -->
+  <view style="display:flex;flex-direction:column;align-items:center;margin-bottom:16rpx;">
+    <button style="display:flex;align-items:center;gap:8rpx;background:{{isRecording?'#E87D8E':'#FEF0F3'}};border:2rpx solid {{isRecording?'#E87D8E':'#FAD4DB'}};border-radius:999rpx;padding:12rpx 32rpx;font-size:24rpx;color:{{isRecording?'#fff':'#E87D8E'}};{{isRecording?'animation:pulse 1.2s ease-in-out infinite;':''}}"
+            bindtouchstart="startVoice" bindtouchend="stopVoice" bindtouchcancel="stopVoice">
+      <text>{{isRecording ? '🔴' : '🎤'}}</text>
+      <text>{{isRecording ? voiceStatus || '松手识别' : '按住说话记账'}}</text>
+    </button>
+    <text wx:if="{{voiceMode && !isRecording}}" style="font-size:20rpx;color:#A0A0A0;margin-top:6rpx;">
+      {{voiceMode === 'plugin' ? '⚡ 语音识别' : voiceMode === 'plugin+type' ? '⚡→⌨️ 语音+打字' : '⌨️ 智能输入'}}
+    </text>
+  </view>
+  <view class="category-picker">
+    <scroll-view scroll-x class="category-scroll">
+      <view class="category-list">
+        <view class="category-item {{selectedCat && selectedCat.id === item.id ? 'selected' : ''}}"
+              wx:for="{{categories}}" wx:key="id" bindtap="selectCat" data-item="{{item}}">
+          <view class="cat-icon-wrap"><text class="cat-icon">{{item.icon}}</text></view>
+          <text class="cat-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  <view class="form-row" bindtap="showDatePicker"><text class="form-label">📅 日期</text><text class="form-value">{{date}}</text></view>
+  <view class="form-row"><text class="form-label">📝 备注</text><input class="form-input" placeholder="选填" value="{{note}}" bindinput="onNoteInput" maxlength="30"/></view>
+  <view class="form-row" bindtap="toggleVisibility"><text class="form-label">{{visibility === 'public' ? '👨‍👩‍👧' : '🔒'}} 可见</text><text class="form-value">{{visibility === 'public' ? '家庭可见' : '仅自己'}}</text></view>
+  <view class="num-keyboard">
+    <view class="key-row" wx:for="{{keyboardRows}}" wx:key="*this">
+      <view class="key {{item === 'backspace' ? 'key-func' : ''}} {{item === 'done' ? 'key-done' : ''}}"
+            wx:for="{{item}}" wx:for-item="key" wx:key="*this" bindtap="onKeyPress" data-key="{{key}}">
+        <text wx:if="{{key === 'backspace'}}">⌫</text>
+        <text wx:elif="{{key === 'done'}}">完成</text>
+        <text wx:elif="{{key === '.'}}">.</text>
+        <text wx:else>{{key}}</text>
+      </view>
+    </view>
+  </view>
+</view>

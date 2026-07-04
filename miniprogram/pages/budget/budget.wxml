@@ -1,0 +1,65 @@
+<view class="page-container">
+  <!-- 环形进度图 -->
+  <view wx:if="{{hasBudget}}" class="ring-card card">
+    <view class="ring-container">
+      <canvas type="2d" id="budgetRing" style="width:360rpx;height:360rpx;"></canvas>
+      <view class="ring-center">
+        <text class="ring-percent {{overBudget ? 'text-danger' : 'text-safe'}}">{{percent}}%</text>
+        <text class="ring-label">本月已用</text>
+      </view>
+    </view>
+    <view class="ring-data">
+      <view class="ring-data-row">
+        <text class="rd-label">已支出</text>
+        <text class="rd-value text-expense">¥{{spentYuan}}</text>
+      </view>
+      <view class="ring-data-row">
+        <text class="rd-label">剩余额度</text>
+        <text class="rd-value {{overBudget ? 'text-danger' : 'text-safe'}}">¥{{remainingYuan}}</text>
+      </view>
+      <view class="ring-data-row">
+        <text class="rd-label">总预算</text>
+        <text class="rd-value">¥{{totalYuan}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 智能提示 -->
+  <view wx:if="{{hasBudget}}" class="tip-card card">
+    <text class="tip-text">{{tipText}}</text>
+  </view>
+
+  <!-- 使用明细 -->
+  <view wx:if="{{hasBudget}}" class="detail-card card">
+    <text class="section-title">📅 本月进度</text>
+    <view class="detail-grid">
+      <view class="detail-item">
+        <text class="detail-num">{{dayOfMonth}}/{{daysInMonth}}</text>
+        <text class="detail-label">已过天数</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-num">¥{{dailyAvg}}</text>
+        <text class="detail-label">日均支出</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-num">¥{{dailyBudget}}</text>
+        <text class="detail-label">日均可用</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预算设置 -->
+  <view class="set-card card">
+    <text class="section-title">{{hasBudget ? '✏️ 调整预算' : '💰 设置月度预算'}}</text>
+    <view class="input-row">
+      <text class="currency-sign">¥</text>
+      <input class="budget-input" type="digit" placeholder="0.00" value="{{budgetYuan}}" bindinput="onBudgetInput" focus="{{!hasBudget}}" />
+    </view>
+    <view class="btn-row">
+      <button class="btn-save" bindtap="saveBudget">{{hasBudget ? '更新预算' : '💾 保存预算'}}</button>
+      <button wx:if="{{hasBudget}}" class="btn-clear" bindtap="clearBudget">取消预算</button>
+    </view>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</view>

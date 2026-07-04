@@ -1,0 +1,39 @@
+<view class="page-container">
+  <!-- Tab 切换 -->
+  <view class="tab-row">
+    <view class="tab-item {{tabType === 'expense' ? 'active' : ''}}" bindtap="switchTab" data-type="expense">
+      <text>📤 支出分类</text>
+    </view>
+    <view class="tab-item {{tabType === 'income' ? 'active' : ''}}" bindtap="switchTab" data-type="income">
+      <text>📥 收入分类</text>
+    </view>
+  </view>
+
+  <!-- 分类列表 -->
+  <view class="cat-list">
+    <view class="cat-item" wx:for="{{tabType==='expense'?categories:incomeCats}}" wx:key="id">
+      <view class="cat-left">
+        <view class="cat-icon-wrap">
+          <text class="cat-icon">{{item.icon}}</text>
+        </view>
+        <text class="cat-name">{{item.name}}</text>
+      </view>
+      <view class="cat-right">
+        <text wx:if="{{item.isDefault}}" class="cat-badge">预设</text>
+        <text wx:else class="cat-delete" bindtap="deleteCat" data-id="{{item.id}}">🗑️</text>
+      </view>
+    </view>
+
+    <!-- 添加按钮 -->
+    <view class="cat-item cat-add" bindtap="showAdd">
+      <view class="cat-left">
+        <view class="cat-icon-wrap add-wrap">
+          <text class="add-sign">+</text>
+        </view>
+        <text class="cat-name add-text">添加自定义分类</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip-text">💡 长按分类可删除（预设分类不可删）</view>
+</view>

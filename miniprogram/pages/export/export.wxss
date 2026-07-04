@@ -1,0 +1,53 @@
+/* ====== 说明卡片 ====== */
+.export-intro { margin-top: 0; }
+.intro-title { font-size: 32rpx; font-weight: 700; display: block; }
+.intro-desc { font-size: 24rpx; color: #9CA3AF; display: block; margin-top: 8rpx; line-height: 1.6; }
+
+/* ====== 通用卡片 ====== */
+.export-card { margin-top: 16rpx; }
+.card-title { font-size: 28rpx; font-weight: 700; display: block; margin-bottom: 16rpx; }
+
+/* 日期选择 */
+.date-row { display: flex; align-items: center; justify-content: space-around; }
+.date-item { display: flex; flex-direction: column; align-items: center; }
+.date-label { font-size: 22rpx; color: #9CA3AF; margin-bottom: 4rpx; }
+.date-value { font-size: 28rpx; font-weight: 600; color: #6C70FF; }
+.date-arrow { font-size: 28rpx; color: #C7C7CC; }
+
+/* 范围选择 */
+.mode-row { display: flex; gap: 12rpx; }
+.mode-item {
+  flex: 1; text-align: center; padding: 20rpx 0;
+  border-radius: 12rpx; font-size: 26rpx;
+  background: #F5F6FA; color: #9CA3AF;
+}
+.mode-item.active { background: #EEF0FF; color: #6C70FF; font-weight: 600; }
+
+/* 格式选择 */
+.format-row { display: flex; gap: 12rpx; }
+.format-item {
+  flex: 1; text-align: center; padding: 20rpx;
+  border-radius: 12rpx; background: #F5F6FA;
+  display: flex; flex-direction: column;
+}
+.format-item.active { background: #EEF0FF; outline: 2rpx solid #6C70FF; }
+.format-name { font-size: 28rpx; font-weight: 600; color: #2D3142; }
+.format-desc { font-size: 22rpx; color: #9CA3AF; margin-top: 4rpx; }
+.format-item.active .format-name { color: #6C70FF; }
+
+/* 数据预览 */
+.preview-stats { display: flex; justify-content: space-around; }
+.ps-item { display: flex; flex-direction: column; align-items: center; }
+.ps-num { font-size: 32rpx; font-weight: 700; }
+.ps-num.text-expense { color: #FF6B7B; }
+.ps-num.text-income { color: #4ECBAC; }
+.ps-label { font-size: 22rpx; color: #9CA3AF; margin-top: 4rpx; }
+
+/* 导出按钮 */
+.export-action { padding: 24rpx; }
+.btn-export {
+  width: 100%; padding: 24rpx 0; border-radius: 12rpx;
+  font-size: 28rpx; font-weight: 600;
+  background: linear-gradient(135deg, #6C70FF, #8B90FF);
+  color: #fff;
+}

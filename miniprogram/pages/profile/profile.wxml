@@ -1,0 +1,93 @@
+<view class="page-container">
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="user-card-bg"></view>
+    <view class="user-card-content">
+      <view class="avatar-wrap">
+        <text class="avatar-emoji">👤</text>
+      </view>
+      <text class="user-name">{{nickName}}</text>
+      <view class="user-stats">
+        <view class="user-stat-item">
+          <text class="user-stat-num">{{totalBills}}</text>
+          <text class="user-stat-label">总笔数</text>
+        </view>
+        <view class="user-stat-divider"></view>
+        <view class="user-stat-item">
+          <text class="user-stat-num">{{totalDays}}</text>
+          <text class="user-stat-label">记账天数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本月预算速览 -->
+  <view class="budget-snapshot card" wx:if="{{budgetInfo.enabled}}">
+    <view class="snapshot-row">
+      <view class="snapshot-left">
+        <text class="snapshot-label">📊 本月预算</text>
+        <text class="snapshot-amount {{budgetInfo.overBudget ? 'text-danger' : ''}}">
+          ¥{{budgetInfo.remaining}}
+        </text>
+        <text class="snapshot-sub">{{budgetInfo.overBudget ? '已超支' : '剩余可用'}}</text>
+      </view>
+      <view class="snapshot-right">
+        <view class="mini-ring">
+          <text class="mini-ring-text" style="color:{{budgetInfo.overBudget ? '#FF6B7B' : '#4ECBAC'}};">{{budgetInfo.percent}}%</text>
+        </view>
+      </view>
+    </view>
+    <view class="progress-bar mt-sm">
+      <view class="progress-fill {{budgetInfo.overBudget ? 'danger' : 'safe'}}" style="width:{{budgetInfo.percent}}%;"></view>
+    </view>
+    <view class="flex-between mt-xs">
+      <text class="text-xs text-secondary">已用 ¥{{budgetInfo.spent}} / ¥{{budgetInfo.total}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" wx:for="{{menuItems}}" wx:key="url" bindtap="goPage" data-url="{{item.url}}">
+      <view class="menu-icon-wrap" style="background:{{item.color}}15;">
+        <text class="menu-icon">{{item.icon}}</text>
+      </view>
+      <view class="menu-info">
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-desc">{{item.desc}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 数据与关于 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="showClearConfirm">
+      <view class="menu-icon-wrap" style="background:#FF6B7B15;">
+        <text class="menu-icon">🗑️</text>
+      </view>
+      <view class="menu-info">
+        <text class="menu-title">清除数据</text>
+        <text class="menu-desc">删除所有账单和预算</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-icon-wrap" style="background:#6C70FF15;">
+        <text class="menu-icon">ℹ️</text>
+      </view>
+      <view class="menu-info">
+        <text class="menu-title">关于应用</text>
+        <text class="menu-desc">版本信息和功能介绍</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="footer">
+    <text class="footer-text">极简家庭账本 v1.0</text>
+    <text class="footer-sub">Made with ❤️ by 昕倍</text>
+  </view>
+
+  <view style="height:60rpx;"></view>
+</view>

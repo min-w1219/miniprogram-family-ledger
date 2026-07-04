@@ -1,0 +1,52 @@
+<view class="page-container">
+  <!-- 时间切换 -->
+  <view style="display:flex;justify-content:center;gap:12rpx;padding:24rpx;">
+    <view style="padding:12rpx 32rpx;border-radius:999rpx;font-size:28rpx;background:{{period==='day'?'#E87D8E':'#fff'}};color:{{period==='day'?'#fff':'#C4B5BB'}};" bindtap="switchPeriod" data-period="day">日</view>
+    <view style="padding:12rpx 32rpx;border-radius:999rpx;font-size:28rpx;background:{{period==='month'?'#E87D8E':'#fff'}};color:{{period==='month'?'#fff':'#C4B5BB'}};" bindtap="switchPeriod" data-period="month">月</view>
+    <view style="padding:12rpx 32rpx;border-radius:999rpx;font-size:28rpx;background:{{period==='year'?'#E87D8E':'#fff'}};color:{{period==='year'?'#fff':'#C4B5BB'}};" bindtap="switchPeriod" data-period="year">年</view>
+  </view>
+
+  <!-- 月份切换（月视图时显示） -->
+  <view wx:if="{{period === 'month'}}" style="display:flex;align-items:center;justify-content:center;gap:24rpx;padding:0 24rpx 8rpx;">
+    <text bindtap="prevMonth" style="font-size:32rpx;padding:8rpx;">◀</text>
+    <text style="font-size:36rpx;font-weight:700;">{{year}}年{{month}}月</text>
+    <text bindtap="nextMonth" style="font-size:32rpx;padding:8rpx;">▶</text>
+  </view>
+
+  <!-- 收支概览 -->
+  <view style="display:flex;padding:0 24rpx;gap:12rpx;margin-bottom:16rpx;">
+    <view style="flex:1;background:#fff;border-radius:16rpx;padding:20rpx 0;text-align:center;">
+      <text style="font-size:22rpx;color:#9CA3AF;">总支出</text>
+      <text style="display:block;font-size:32rpx;font-weight:700;color:#FF6B7B;margin-top:4rpx;">-¥{{summary.totalExpense}}</text>
+    </view>
+    <view style="flex:1;background:#fff;border-radius:16rpx;padding:20rpx 0;text-align:center;">
+      <text style="font-size:22rpx;color:#9CA3AF;">总收入</text>
+      <text style="display:block;font-size:32rpx;font-weight:700;color:#4ECBAC;margin-top:4rpx;">+¥{{summary.totalIncome}}</text>
+    </view>
+    <view style="flex:1;background:#fff;border-radius:16rpx;padding:20rpx 0;text-align:center;">
+      <text style="font-size:22rpx;color:#9CA3AF;">结余</text>
+      <text style="display:block;font-size:32rpx;font-weight:700;margin-top:4rpx;color:{{summary.balance>=0?'#4ECBAC':'#FF6B7B'}};">{{summary.balance>=0?'+':'-'}}¥{{summary.balanceDisplay}}</text>
+    </view>
+  </view>
+
+  <!-- 7天消费趋势 -->
+  <view style="margin:0 24rpx 16rpx;background:#fff;border-radius:16rpx;padding:24rpx;">
+    <text style="font-size:32rpx;font-weight:700;display:block;margin-bottom:4rpx;">📈 近7天消费趋势</text>
+    <canvas type="2d" id="weekChart" style="width:100%;height:360rpx;"></canvas>
+  </view>
+
+  <!-- 分类排行 -->
+  <view style="margin:0 24rpx 16rpx;background:#fff;border-radius:16rpx;padding:24rpx;">
+    <text style="font-size:32rpx;font-weight:700;display:block;margin-bottom:16rpx;">🏷️ 分类排行</text>
+    <view wx:for="{{catStats}}" wx:key="name" style="display:flex;align-items:center;padding:16rpx 0;{{index>0?'border-top:1rpx solid #F0F0F5;':''}}">
+      <text style="font-size:32rpx;margin-right:12rpx;">{{item.icon}}</text>
+      <text style="flex:1;font-size:28rpx;">{{item.name}}</text>
+      <view style="width:160rpx;height:8rpx;background:#F0F0F5;border-radius:999rpx;margin-right:12rpx;overflow:hidden;">
+        <view style="height:100%;background:#E87D8E;border-radius:999rpx;width:{{item.percent}}%;"></view>
+      </view>
+      <text style="font-size:28rpx;font-weight:600;color:#FF6B7B;">¥{{item.amountYuan}}</text>
+    </view>
+    <view wx:if="{{!catStats.length}}" style="text-align:center;padding:60rpx;color:#C7C7CC;">还没有账单数据，去记一笔吧 ✍️</view>
+  </view>
+  <view style="height:40rpx;"></view>
+</view>

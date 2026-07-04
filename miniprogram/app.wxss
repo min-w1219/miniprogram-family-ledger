@@ -1,0 +1,230 @@
+/* ========================================
+   极简家庭账本 · 全局设计系统
+   浅色系 · 莫兰迪色调 · 柔和圆角
+   ======================================== */
+
+/* ---- CSS 变量（自定义属性） ---- */
+page {
+  /* 品牌色系 —— 柔和玫瑰粉 */
+  --color-primary: #E87D8E;
+  --color-primary-light: #FEF0F3;
+  --color-primary-dark: #D4687A;
+
+  /* 功能色 */
+  --color-expense: #FF6B7B;
+  --color-expense-light: #FFF0F2;
+  --color-income: #4ECBAC;
+  --color-income-light: #EDFAF6;
+  --color-warning: #FFB347;
+  --color-warning-light: #FFF8ED;
+  --color-danger: #FF4D4F;
+
+  /* 中性色 */
+  --color-bg: #F5F6FA;
+  --color-bg-white: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-divider: #F0F0F5;
+
+  /* 文字色 */
+  --color-text: #2D3142;
+  --color-text-secondary: #9CA3AF;
+  --color-text-placeholder: #C7C7CC;
+
+  /* 圆角系统 */
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-xl: 20rpx;
+  --radius-round: 999rpx;
+
+  /* 阴影系统 —— 浅色主题用极淡阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+
+  /* 间距 */
+  --space-xs: 8rpx;
+  --space-sm: 12rpx;
+  --space-md: 16rpx;
+  --space-lg: 24rpx;
+  --space-xl: 32rpx;
+
+  /* 字体 */
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-md: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-xxl: 48rpx;
+  --font-weight-bold: 600;
+  --font-weight-medium: 500;
+
+  /* 页面基础样式 */
+  background-color: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+/* ---- 工具类 ---- */
+
+/* Flex 布局 */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-1 { flex: 1; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+
+/* 文字 */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-xs { font-size: var(--font-xs); }
+.text-sm { font-size: var(--font-sm); }
+.text-md { font-size: var(--font-md); }
+.text-lg { font-size: var(--font-lg); }
+.text-xl { font-size: var(--font-xl); }
+.text-xxl { font-size: var(--font-xxl); }
+.text-bold { font-weight: var(--font-weight-bold); }
+.text-medium { font-weight: var(--font-weight-medium); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-primary { color: var(--color-primary); }
+.text-expense { color: var(--color-expense); }
+.text-income { color: var(--color-income); }
+
+/* 间距 */
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.ml-sm { margin-left: var(--space-sm); }
+.mr-sm { margin-right: var(--space-sm); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+
+/* ---- 通用组件样式 ---- */
+
+/* 卡片 */
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  margin: var(--space-sm) var(--space-md);
+}
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  padding: var(--space-lg) var(--space-md) var(--space-sm);
+}
+
+/* 按钮基础 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-sm) var(--space-lg);
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+.btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+.btn-outline {
+  background: var(--color-bg-white);
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+}
+.btn-danger {
+  background: var(--color-expense);
+  color: #FFFFFF;
+}
+.btn-block {
+  width: 100%;
+}
+
+/* 标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-xs);
+}
+.tag-expense {
+  background: var(--color-expense-light);
+  color: var(--color-expense);
+}
+.tag-income {
+  background: var(--color-income-light);
+  color: var(--color-income);
+}
+
+/* 金额显示 */
+.amount {
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1rpx;
+}
+.amount-expense { color: var(--color-text); }
+.amount-income { color: var(--color-income); }
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: var(--color-divider);
+  margin: var(--space-sm) 0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+.empty-state .empty-icon {
+  font-size: 96rpx;
+  margin-bottom: var(--space-md);
+  opacity: 0.4;
+}
+.empty-state .empty-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}

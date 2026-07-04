@@ -1,0 +1,95 @@
+/* ====== 无家庭状态 ====== */
+.no-family { padding: 80rpx 24rpx 0; }
+.no-family-inner {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+.nf-emoji { font-size: 100rpx; display: block; }
+.nf-title { font-size: 36rpx; font-weight: 700; color: #2D3142; margin-top: 20rpx; display: block; }
+.nf-desc { font-size: 26rpx; color: #9CA3AF; margin-top: 8rpx; display: block; }
+.nf-btn {
+  width: 100%; margin-top: 32rpx; padding: 24rpx 0;
+  border-radius: 12rpx; font-size: 28rpx; font-weight: 600;
+}
+.nf-btn.primary { background: linear-gradient(135deg, #E87D8E, #F0A0AF); color: #fff; }
+.nf-btn.outline { background: #fff; color: #E87D8E; border: 2rpx solid #E87D8E; margin-top: 0; }
+
+.nf-divider {
+  display: flex; align-items: center;
+  width: 100%; padding: 24rpx 0; gap: 16rpx;
+}
+.nf-line { flex: 1; height: 1rpx; background: #F0F0F5; }
+.nf-or { font-size: 24rpx; color: #C7C7CC; }
+
+/* ====== 家庭信息卡片 ====== */
+.family-card {
+  margin: 24rpx; background: #fff; border-radius: 16rpx;
+  padding: 40rpx 32rpx; text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+.fc-emoji { font-size: 80rpx; display: block; }
+.fc-name { font-size: 36rpx; font-weight: 700; color: #2D3142; display: block; margin-top: 12rpx; }
+.fc-code-label { font-size: 24rpx; color: #9CA3AF; display: block; margin-top: 24rpx; }
+.fc-code-row {
+  display: flex; align-items: center; justify-content: center; gap: 16rpx;
+  margin-top: 8rpx;
+}
+.fc-code {
+  font-size: 48rpx; font-weight: 800; color: #E87D8E;
+  letter-spacing: 8rpx; font-family: 'SF Mono', 'Menlo', monospace;
+}
+.fc-copy {
+  font-size: 24rpx; color: #6C70FF; padding: 8rpx 16rpx;
+  background: #EEF0FF; border-radius: 999rpx;
+}
+
+/* ====== 成员列表 ====== */
+.member-section {
+  margin: 0 24rpx; background: #fff; border-radius: 16rpx;
+  padding: 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+.sh-title { font-size: 28rpx; font-weight: 700; }
+.sh-action {
+  font-size: 24rpx; color: #6C70FF; padding: 4rpx 16rpx;
+  background: #EEF0FF; border-radius: 999rpx;
+}
+.member-list { }
+.member-item {
+  display: flex; align-items: center; padding: 20rpx 0;
+}
+.member-item + .member-item { border-top: 1rpx solid #F5F5F8; }
+.mi-avatar {
+  width: 64rpx; height: 64rpx; border-radius: 50%;
+  background: #F5F6FA; display: flex; align-items: center;
+  justify-content: center; font-size: 28rpx;
+}
+.mi-name { flex: 1; font-size: 28rpx; margin-left: 16rpx; }
+.mi-badge {
+  font-size: 22rpx; color: #E87D8E; background: #FEF0F3;
+  padding: 4rpx 16rpx; border-radius: 999rpx;
+}
+.mi-remove {
+  font-size: 24rpx; color: #FF6B7B; padding: 4rpx 16rpx;
+}
+
+/* ====== 使用提示 ====== */
+.info-card {
+  margin: 16rpx 24rpx; background: #fff; border-radius: 16rpx;
+  padding: 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+.info-title { font-size: 28rpx; font-weight: 700; display: block; margin-bottom: 16rpx; }
+.info-item {
+  padding: 8rpx 0; font-size: 24rpx; color: #6B7280;
+}
+
+/* ====== 退出按钮 ====== */
+.leave-area { padding: 24rpx; }
+.leave-btn {
+  width: 100%; padding: 24rpx 0; border-radius: 12rpx;
+  font-size: 28rpx; background: #fff; color: #FF6B7B;
+  border: 2rpx solid #FFD5D9;
+}

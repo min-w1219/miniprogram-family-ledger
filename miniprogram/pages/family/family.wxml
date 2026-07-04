@@ -1,0 +1,72 @@
+<view class="page-container">
+  <!-- 无家庭状态 -->
+  <view wx:if="{{!hasFamily}}" class="no-family">
+    <view class="no-family-inner">
+      <text class="nf-emoji">👨‍👩‍👧‍👦</text>
+      <text class="nf-title">创建家庭，一起记账</text>
+      <text class="nf-desc">和家人共享账单，透明管理家庭财务</text>
+      <button class="nf-btn primary" bindtap="showCreate">🏠 创建家庭</button>
+      <view class="nf-divider">
+        <view class="nf-line"></view>
+        <text class="nf-or">或者</text>
+        <view class="nf-line"></view>
+      </view>
+      <button class="nf-btn outline" bindtap="showJoin">🔗 输入邀请码加入</button>
+    </view>
+  </view>
+
+  <!-- 有家庭状态 -->
+  <view wx:else>
+    <!-- 家庭信息卡片 -->
+    <view class="family-card">
+      <text class="fc-emoji">🏠</text>
+      <text class="fc-name">{{familyName}}</text>
+      <text class="fc-code-label">邀请码</text>
+      <view class="fc-code-row">
+        <text class="fc-code">{{inviteCode}}</text>
+        <text class="fc-copy" bindtap="copyCode">📋 复制</text>
+      </view>
+    </view>
+
+    <!-- 成员列表 -->
+    <view class="member-section">
+      <view class="section-header">
+        <text class="sh-title">👥 家庭成员（{{members.length}}人）</text>
+        <text class="sh-action" bindtap="addMember">+ 添加</text>
+      </view>
+      <view class="member-list">
+        <view class="member-item" wx:for="{{members}}" wx:key="nickName">
+          <view class="mi-avatar">
+            <text>👤</text>
+          </view>
+          <text class="mi-name">{{item.nickName}}</text>
+          <text wx:if="{{item.isOwner}}" class="mi-badge">创建者</text>
+          <text wx:elif="{{isOwner}}" class="mi-remove" bindtap="removeMember" data-index="{{index}}">移除</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 使用说明 -->
+    <view class="info-card">
+      <text class="info-title">💡 使用提示</text>
+      <view class="info-item">
+        <text>1. 首页点「家庭」Tab 可查看家庭账单</text>
+      </view>
+      <view class="info-item">
+        <text>2. 记账时选择「👨‍👩‍👧 家庭可见」就能共享</text>
+      </view>
+      <view class="info-item">
+        <text>3. 设为「🔒 仅自己」的账单家人看不到</text>
+      </view>
+    </view>
+
+    <!-- 退出/解散 -->
+    <view class="leave-area">
+      <button class="leave-btn" bindtap="leaveFamily">
+        {{isOwner ? '⚠️ 解散家庭' : '退出家庭'}}
+      </button>
+    </view>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</view>

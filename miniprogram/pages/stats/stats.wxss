@@ -1,0 +1,20 @@
+/* 统计页 */
+.period-tabs { display: flex; justify-content: center; gap: 12rpx; padding: 24rpx; }
+.period-tab { padding: 12rpx 32rpx; border-radius: var(--radius-round); font-size: var(--font-md); background: var(--color-bg-white); color: var(--color-text-secondary); transition: all 0.2s; }
+.period-tab.active { background: var(--color-primary); color: #FFF; font-weight: var(--font-weight-bold); }
+
+.summary-row { display: flex; padding: 0 24rpx; gap: 12rpx; margin-bottom: 16rpx; }
+.summary-item { flex: 1; display: flex; flex-direction: column; align-items: center; background: var(--color-bg-white); border-radius: var(--radius-md); padding: 20rpx 0; }
+.summary-value { font-size: var(--font-lg); font-weight: var(--font-weight-bold); margin-top: 4rpx; }
+
+.chart-card { margin-top: 0; }
+.chart-placeholder { display: flex; flex-direction: column; align-items: center; padding: 60rpx 0; }
+
+.rank-item { display: flex; align-items: center; padding: 16rpx 0; }
+.rank-item + .rank-item { border-top: 1rpx solid var(--color-divider); }
+.rank-icon { font-size: 28rpx; margin-right: 12rpx; }
+.rank-name { font-size: var(--font-sm); }
+.rank-amount { font-size: var(--font-sm); font-weight: var(--font-weight-medium); margin-right: 8rpx; }
+
+.date-item { padding: 16rpx 0; }
+.date-item + .date-item { border-top: 1rpx solid var(--color-divider); }

@@ -1,0 +1,64 @@
+/* ====== Tab 切换 ====== */
+.tab-row {
+  display: flex; padding: 24rpx; gap: 12rpx;
+}
+.tab-item {
+  flex: 1; text-align: center; padding: 20rpx 0;
+  border-radius: 12rpx; font-size: 28rpx;
+  background: #fff; color: #9CA3AF;
+  font-weight: 500;
+  transition: all 0.25s;
+}
+.tab-item.active {
+  background: linear-gradient(135deg, #E87D8E, #F0A0AF);
+  color: #fff; font-weight: 700;
+}
+
+/* ====== 分类列表 ====== */
+.cat-list { padding: 0 24rpx; }
+.cat-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24rpx; background: #fff; border-radius: 12rpx;
+  margin-bottom: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+.cat-left {
+  display: flex; align-items: center;
+}
+.cat-icon-wrap {
+  width: 68rpx; height: 68rpx; border-radius: 16rpx;
+  background: #F5F6FA;
+  display: flex; align-items: center; justify-content: center;
+}
+.cat-icon { font-size: 36rpx; }
+.cat-name {
+  font-size: 28rpx; font-weight: 500; margin-left: 16rpx;
+}
+.cat-right { display: flex; align-items: center; }
+.cat-badge {
+  font-size: 22rpx; color: #C7C7CC;
+  background: #F5F6FA; padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+.cat-delete {
+  font-size: 32rpx; padding: 8rpx;
+}
+
+/* 添加按钮 */
+.cat-add {
+  border: 2rpx dashed #D5D5DB;
+  background: transparent; box-shadow: none;
+}
+.add-wrap {
+  background: #F5F6FA; border: 2rpx dashed #D5D5DB;
+}
+.add-sign {
+  font-size: 28rpx; color: #C7C7CC;
+}
+.add-text { color: #C7C7CC; }
+
+/* 提示 */
+.tip-text {
+  text-align: center; padding: 32rpx;
+  font-size: 24rpx; color: #C7C7CC;
+}

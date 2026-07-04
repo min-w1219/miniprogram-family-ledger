@@ -1,0 +1,216 @@
+/* 记账页样式 */
+
+/* 类型切换 */
+.type-switch {
+  display: flex;
+  justify-content: center;
+  padding: 24rpx 0 8rpx;
+}
+.switch-track {
+  position: relative;
+  display: flex;
+  background: var(--color-bg);
+  border-radius: var(--radius-round);
+  padding: 4rpx;
+}
+.switch-slider {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: calc(50% - 4rpx);
+  height: calc(100% - 8rpx);
+  background: var(--color-primary);
+  border-radius: var(--radius-round);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2rpx 8rpx rgba(108, 112, 255, 0.3);
+}
+.switch-slider.slide-right {
+  transform: translateX(100%);
+}
+.switch-option {
+  position: relative;
+  z-index: 1;
+  padding: 12rpx 48rpx;
+  font-size: var(--font-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  transition: color 0.25s;
+}
+.switch-option.active {
+  color: #FFFFFF;
+}
+
+/* 金额显示区 */
+.amount-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding: 40rpx 0 32rpx;
+}
+.currency {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-right: 8rpx;
+}
+.amount-value {
+  font-size: 80rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  font-variant-numeric: tabular-nums;
+  min-width: 100rpx;
+  text-align: center;
+  transition: color 0.3s;
+}
+.amount-placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* 分类选择 */
+.category-picker {
+  margin: 0 24rpx 20rpx;
+}
+.category-scroll {
+  white-space: nowrap;
+}
+.category-list {
+  display: flex;
+  gap: 12rpx;
+}
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+  min-width: 100rpx;
+}
+.category-item:active {
+  transform: scale(0.95);
+}
+.category-item.selected {
+  background: var(--color-primary-light);
+  box-shadow: 0 0 0 3rpx var(--color-primary);
+}
+.cat-icon-wrap {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-bg);
+  margin-bottom: 6rpx;
+}
+.category-item.selected .cat-icon-wrap {
+  background: #FFFFFF;
+}
+.cat-icon {
+  font-size: 32rpx;
+}
+.cat-name {
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+}
+.category-item.selected .cat-name {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+.add-cat .add-cat-wrap {
+  background: var(--color-bg);
+  border: 2rpx dashed var(--color-text-placeholder);
+}
+.add-cat .cat-icon {
+  font-size: 24rpx;
+  color: var(--color-text-placeholder);
+}
+
+/* 表单行 */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: var(--color-bg-white);
+  margin: 0 24rpx 8rpx;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.form-label {
+  font-size: var(--font-md);
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+.form-value {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+.form-input {
+  text-align: right;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  flex: 1;
+}
+.placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* 数字键盘 */
+.num-keyboard {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-bg-white);
+  padding: 12rpx 12rpx calc(12rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--color-divider);
+}
+.key-row {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 10rpx;
+}
+.key-row:last-child {
+  margin-bottom: 0;
+}
+.key {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  transition: all 0.1s;
+}
+.key:active {
+  background: var(--color-divider);
+  transform: scale(0.95);
+}
+.key-func {
+  background: #E8E9F0;
+  color: var(--color-text);
+  font-size: var(--font-lg);
+}
+.key-done {
+  flex: 2;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-bold);
+}
+.key-done:active {
+  background: var(--color-primary-dark);
+}
+
+/* 语音按钮脉冲动画 */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.9; }
+}

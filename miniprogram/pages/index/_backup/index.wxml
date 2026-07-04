@@ -1,0 +1,103 @@
+<!-- 首页：快捷录入 + 今日概览 -->
+<view class="page-container">
+  <!-- 顶部栏 -->
+  <view class="header-bar">
+    <view class="header-left">
+      <view class="greeting">👋 {{greeting}}</view>
+      <view class="date-text">{{todayText}}</view>
+    </view>
+    <view class="header-right">
+      <view class="view-toggle" bindtap="toggleView">
+        <text class="{{viewMode === 'personal' ? 'active' : ''}}">个人</text>
+        <text class="separator">|</text>
+        <text class="{{viewMode === 'family' ? 'active' : ''}}">家庭</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预算进度条 -->
+  <view class="budget-card card" wx:if="{{budgetInfo.enabled}}">
+    <view class="flex-between mb-sm">
+      <text class="text-sm text-secondary">本月预算</text>
+      <text class="text-sm {{budgetInfo.overBudget ? 'text-expense' : 'text-income'}}">
+        {{budgetInfo.overBudget ? '已超支' : '剩余 ¥' + budgetInfo.remaining}}
+      </text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill {{budgetInfo.overBudget ? 'danger' : 'safe'}}"
+            style="width: {{budgetInfo.percent}}%"></view>
+    </view>
+    <view class="flex-between mt-xs">
+      <text class="text-xs text-secondary">已用 ¥{{budgetInfo.spent}}</text>
+      <text class="text-xs text-secondary">预算 ¥{{budgetInfo.total}}</text>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="today-card card">
+    <view class="flex-between mb-md">
+      <text class="section-title" style="padding:0;margin:0;">今日收支</text>
+      <text class="text-sm text-secondary">共 {{todayStats.count}} 笔</text>
+    </view>
+    <view class="today-stats">
+      <view class="stat-item">
+        <text class="stat-label text-xs text-secondary">支出</text>
+        <text class="stat-value amount amount-expense">-¥{{todayStats.expense}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label text-xs text-secondary">收入</text>
+        <text class="stat-value amount amount-income">+¥{{todayStats.income}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷录入 -->
+  <view class="section-title">快捷录入</view>
+  <scroll-view scroll-x class="quick-entry-scroll" wx:if="{{quickEntries.length}}">
+    <view class="quick-entry-list">
+      <view class="quick-entry-item" wx:for="{{quickEntries}}" wx:key="_id"
+            bindtap="quickAdd" data-item="{{item}}">
+        <text class="quick-icon">{{item.categoryIcon}}</text>
+        <text class="quick-label">{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="empty-state" wx:else style="padding:40rpx 0;">
+    <text class="text-xs text-secondary">暂无快捷模板 · 记一笔后自动生成</text>
+  </view>
+
+  <!-- 最近账单 -->
+  <view class="section-title">最近账单</view>
+  <view class="bill-list">
+    <view class="bill-item" wx:for="{{recentBills}}" wx:key="_id" bindlongpress="deleteBill" data-id="{{item._id}}">
+      <view class="bill-left">
+        <text class="bill-icon">{{item.categoryIcon}}</text>
+        <view class="bill-info">
+          <text class="bill-category">{{item.categoryName}}</text>
+          <text class="bill-meta text-xs text-secondary">
+            {{item.date}} {{item.note ? '· ' + item.note : ''}}
+          </text>
+        </view>
+      </view>
+      <view class="bill-right">
+        <text class="bill-amount {{item.type === 'expense' ? 'amount-expense' : 'amount-income'}}">
+          {{item.type === 'expense' ? '-' : '+'}}¥{{item.amountYuan}}
+        </text>
+        <view class="bill-tags">
+          <text class="tag {{item.type === 'expense' ? 'tag-expense' : 'tag-income'}}">
+            {{item.type === 'expense' ? '支出' : '收入'}}
+          </text>
+          <text class="tag tag-visibility" wx:if="{{item.visibility === 'private'}}">🔒</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-state" wx:if="{{!recentBills.length}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">还没有账单，点下方 + 记一笔吧</text>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>

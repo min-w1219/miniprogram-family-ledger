@@ -1,0 +1,83 @@
+<view class="page-container">
+  <!-- 说明 -->
+  <view class="export-intro card">
+    <text class="intro-title">📤 导出账单数据</text>
+    <text class="intro-desc">选择时间范围和格式，复制到剪贴板后可粘贴到备忘录、微信或电脑</text>
+  </view>
+
+  <!-- 时间范围 -->
+  <view class="export-card card">
+    <text class="card-title">📅 时间范围</text>
+    <view class="date-row">
+      <view class="date-item">
+        <text class="date-label">开始</text>
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+          <text class="date-value">{{startDate}}</text>
+        </picker>
+      </view>
+      <text class="date-arrow">→</text>
+      <view class="date-item">
+        <text class="date-label">结束</text>
+        <picker mode="date" value="{{endDate}}" bindchange="onEndDate">
+          <text class="date-value">{{endDate}}</text>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据范围 -->
+  <view class="export-card card">
+    <text class="card-title">👁️ 数据范围</text>
+    <view class="mode-row">
+      <view class="mode-item {{viewMode === 'personal' ? 'active' : ''}}" bindtap="setViewMode" data-mode="personal">
+        <text>👤 个人账单</text>
+      </view>
+      <view class="mode-item {{viewMode === 'family' ? 'active' : ''}}" bindtap="setViewMode" data-mode="family">
+        <text>👨‍👩‍👧 家庭账单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出格式 -->
+  <view class="export-card card">
+    <text class="card-title">📄 导出格式</text>
+    <view class="format-row">
+      <view class="format-item {{exportFormat === 'csv' ? 'active' : ''}}" bindtap="setFormat" data-format="csv">
+        <text class="format-name">CSV</text>
+        <text class="format-desc">Excel/Numbers</text>
+      </view>
+      <view class="format-item {{exportFormat === 'text' ? 'active' : ''}}" bindtap="setFormat" data-format="text">
+        <text class="format-name">文本</text>
+        <text class="format-desc">微信/备忘录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预览摘要 -->
+  <view class="export-card card">
+    <text class="card-title">📋 数据预览</text>
+    <view class="preview-stats">
+      <view class="ps-item">
+        <text class="ps-num">{{billCount}}</text>
+        <text class="ps-label">记录数</text>
+      </view>
+      <view class="ps-item">
+        <text class="ps-num text-expense">-¥{{totalExpense}}</text>
+        <text class="ps-label">总支出</text>
+      </view>
+      <view class="ps-item">
+        <text class="ps-num text-income">+¥{{totalIncome}}</text>
+        <text class="ps-label">总收入</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-action">
+    <button class="btn-export" bindtap="exportData" loading="{{exporting}}">
+      📋 复制到剪贴板
+    </button>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</view>
